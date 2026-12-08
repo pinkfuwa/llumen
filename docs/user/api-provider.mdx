@@ -46,6 +46,7 @@ export API_BASE="https://your-provider.com/v1"
 - Naga.ac
 - Copilot API
 - OpenLLM
+- WorldRouter
 
 ## OpenLLM
 
@@ -78,3 +79,31 @@ json = false
 ```
 
 llumen logs `Failed to fetch video models` at startup with OpenLLM. Chat is not affected.
+
+## WorldRouter
+
+[WorldRouter](https://router.worldclaw.ai) is an OpenAI-compatible gateway: Claude, GPT, DeepSeek, GLM and other models behind one API key.
+
+**Setup:**
+
+1. Create an API key at [router.worldclaw.ai](https://router.worldclaw.ai).
+2. Set in llumen:
+
+```bash
+export API_KEY="sk-your-worldrouter-key"
+export API_BASE="https://inference-api.worldrouter.ai"
+```
+
+Leave `/v1` off `API_BASE`, because llumen adds it.
+
+3. Add each model in Settings, using a model id from `/v1/models`, for example `deepseek-v4-flash` or `claude-sonnet-4-6:value-lite`. The `:value-lite` suffix selects one of WorldRouter's pricing routes for the same model. DeepSeek models follow strict `json_schema` output; set `json = false` for Claude models, which don't enforce it on this endpoint:
+
+```toml
+display_name = "WorldRouter DeepSeek V4 Flash"
+model_id = "deepseek-v4-flash"
+
+[capability]
+image = false
+tool = true
+json = true
+```
